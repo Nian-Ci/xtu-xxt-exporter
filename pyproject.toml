@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xtu-xxt-exporter"
+version = "1.0.0"
+description = "湘潭大学学习通新版题库自测导出工具"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-only" }
+authors = [{ name = "Nian-Ci" }]
+keywords = ["chaoxing", "xuexitong", "xxt", "question-bank", "xiangtan-university"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+  "Operating System :: OS Independent",
+]
+dependencies = [
+  "requests>=2.31,<3",
+  "pycryptodome>=3.20",
+  "lxml>=5.0",
+  "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+xxt-exporter = "xxt_exporter.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["xxt_exporter*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
